@@ -416,12 +416,18 @@ input,select,textarea{font:inherit}
           <p style="margin: 0; font-size: 17px">Don Quijote Alive – ab 21 Uhr</p>
         </div>
       </div>
-      <div class="ev" data-date="2026-11-14" style="display: flex; flex-direction: column; gap: 10px">
+      <div class="ev" data-date="2026-11-14" data-sub="0" style="display: flex; flex-direction: column; gap: 10px">
         <button type="button" onclick="var b=document.getElementById('evlb');document.getElementById('evlbimg').src=this.querySelector('img').src;b.hidden=false;b.style.display='flex';" aria-label="Don Quijote Alive #8 groß anzeigen" style="padding: 0; border: 0; border-radius: 14px; overflow: hidden; cursor: pointer; display: block; background: #E5D7A6"><img src="img/don-quijote-alive-8.jpg" alt="Don Quijote Alive #8 am 14.11.2026 ab 21 Uhr" loading="lazy" style="display: block; width: 100%; height: auto"></button>
         <div style="display: flex; flex-direction: column; gap: 2px">
           <p style="margin: 0; font-weight: 700; font-size: 18px; color: #F2A36B">Sa, 14.11.2026</p>
           <p style="margin: 0; font-size: 17px">Don Quijote Alive #8 – ab 21 Uhr</p>
-          <button type="button" onclick="var b=document.getElementById('evlb'),v=document.getElementById('evlbvid');document.getElementById('evlbimg').hidden=true;v.src='video/don-quijote-alive-8.mp4';v.hidden=false;b.hidden=false;b.style.display='flex';v.play();" style="align-self: flex-start; margin-top: 6px; background: #E6C25A; color: #5B3B35; border: 0; padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: 14px; cursor: pointer; font-family: inherit">▶ Video ansehen</button>
+        </div>
+      </div>
+      <div class="ev" data-date="2026-11-14" data-sub="1" style="display: flex; flex-direction: column; gap: 10px">
+        <button type="button" onclick="var b=document.getElementById('evlb'),v=document.getElementById('evlbvid');document.getElementById('evlbimg').hidden=true;v.src=this.querySelector('video').currentSrc||this.querySelector('video').src;v.muted=false;v.hidden=false;b.hidden=false;b.style.display='flex';v.play();" aria-label="Teaser-Video Don Quijote Alive #8 mit Ton ansehen" style="position: relative; padding: 0; border: 0; border-radius: 14px; overflow: hidden; cursor: pointer; display: block; background: #000"><video src="video/don-quijote-alive-8.mp4" poster="img/don-quijote-alive-8.jpg" autoplay muted loop playsinline preload="auto" style="display: block; width: 100%; height: auto"></video><span aria-hidden="true" style="position: absolute; right: 10px; bottom: 10px; width: 34px; height: 34px; border-radius: 999px; background: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F6ECCB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5z" fill="#F6ECCB"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></span></button>
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <p style="margin: 0; font-weight: 700; font-size: 18px; color: #F2A36B">Sa, 14.11.2026</p>
+          <p style="margin: 0; font-size: 15px; color: #EADFC2">Teaser-Video · zum Anhören antippen</p>
         </div>
       </div>
     </div>
@@ -530,7 +536,7 @@ input,select,textarea{font:inherit}
     var k=a.getAttribute('data-ask'); if(k){pks.forEach(function(x){x.classList.toggle('on',x.dataset.id===k);});upd();}
     if(location.hash.slice(1)===h){ev.preventDefault();route();}});
   var heute=new Date().toISOString().slice(0,10);
-  var evs=[].slice.call(document.querySelectorAll('.ev')).sort(function(a,b){return a.dataset.date<b.dataset.date?-1:1;}),evNext=document.getElementById('ev-next'),evPast=document.getElementById('ev-past'),nNext=0,nPast=0;evs.forEach(function(e){if(e.dataset.date<heute){evPast.insertBefore(e,evPast.firstChild);nPast++;}else{evNext.appendChild(e);nNext++;}});document.getElementById('ev-none').hidden=nNext>0;evNext.hidden=nNext===0;var pw=document.getElementById('ev-past-wrap');pw.hidden=nPast===0;pw.style.display=nPast?'flex':'none';document.getElementById('ev-jump').hidden=nPast===0;
+  var evs=[].slice.call(document.querySelectorAll('.ev')),evNext=document.getElementById('ev-next'),evPast=document.getElementById('ev-past'),sub=function(e){return +(e.dataset.sub||0);},next=evs.filter(function(e){return e.dataset.date>=heute;}).sort(function(a,b){return a.dataset.date<b.dataset.date?-1:a.dataset.date>b.dataset.date?1:sub(a)-sub(b);}),past=evs.filter(function(e){return e.dataset.date<heute;}).sort(function(a,b){return a.dataset.date>b.dataset.date?-1:a.dataset.date<b.dataset.date?1:sub(a)-sub(b);}),nNext=next.length,nPast=past.length;next.forEach(function(e){evNext.appendChild(e);});past.forEach(function(e){evPast.appendChild(e);});document.getElementById('ev-none').hidden=nNext>0;evNext.hidden=nNext===0;var pw=document.getElementById('ev-past-wrap');pw.hidden=nPast===0;pw.style.display=nPast?'flex':'none';document.getElementById('ev-jump').hidden=nPast===0;
   route();
 })();
 </script>
