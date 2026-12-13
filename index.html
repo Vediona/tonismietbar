@@ -17,7 +17,7 @@ a{color:#A84F25}a:hover{color:#5B3B35}
 input,select,textarea{font:inherit}
 
 #lb:not([hidden]){display:flex}
-#ev-none[hidden],#ev-next[hidden],#ev-past-wrap[hidden],#ev-jump[hidden]{display:none!important}
+#ev-none[hidden],#ev-next[hidden],#ev-past-wrap[hidden],#ev-jump[hidden],#evlbimg[hidden],#evlbvid[hidden]{display:none!important}
 #menu[hidden],[data-page][hidden],#backbtn[hidden]{display:none!important}
 .mi{display:block;padding:14px 12px;border-radius:12px;text-decoration:none;font-size:18px;font-weight:500;color:#F6ECCB}
 .mi.on{background:#E6C25A;color:#5B3B35;font-weight:700}
@@ -410,22 +410,31 @@ input,select,textarea{font:inherit}
         </div>
       </div>
       <div class="ev" data-date="2026-03-07" style="display: flex; flex-direction: column; gap: 10px">
-        <button type="button" onclick="var b=document.getElementById('evlb');document.getElementById('evlbimg').src=this.querySelector('img').src;b.hidden=false;b.style.display='flex';" aria-label="Don Quijote live groß anzeigen" style="padding: 0; border: 0; border-radius: 14px; overflow: hidden; cursor: pointer; display: block; background: #E5D7A6"><img src="img/don-quijote-2026.jpg" alt="Don Quijote live am 07.03.2026 ab 21 Uhr" loading="lazy" style="display: block; width: 100%; height: auto"></button>
+        <button type="button" onclick="var b=document.getElementById('evlb');document.getElementById('evlbimg').src=this.querySelector('img').src;b.hidden=false;b.style.display='flex';" aria-label="Don Quijote Alive groß anzeigen" style="padding: 0; border: 0; border-radius: 14px; overflow: hidden; cursor: pointer; display: block; background: #E5D7A6"><img src="img/don-quijote-2026.jpg" alt="Don Quijote Alive am 07.03.2026 ab 21 Uhr" loading="lazy" style="display: block; width: 100%; height: auto"></button>
         <div style="display: flex; flex-direction: column; gap: 2px">
           <p style="margin: 0; font-weight: 700; font-size: 18px; color: #F2A36B">Sa, 07.03.2026</p>
-          <p style="margin: 0; font-size: 17px">Don Quijote live – ab 21 Uhr</p>
+          <p style="margin: 0; font-size: 17px">Don Quijote Alive – ab 21 Uhr</p>
+        </div>
+      </div>
+      <div class="ev" data-date="2026-11-14" style="display: flex; flex-direction: column; gap: 10px">
+        <button type="button" onclick="var b=document.getElementById('evlb');document.getElementById('evlbimg').src=this.querySelector('img').src;b.hidden=false;b.style.display='flex';" aria-label="Don Quijote Alive #8 groß anzeigen" style="padding: 0; border: 0; border-radius: 14px; overflow: hidden; cursor: pointer; display: block; background: #E5D7A6"><img src="img/don-quijote-alive-8.jpg" alt="Don Quijote Alive #8 am 14.11.2026 ab 21 Uhr" loading="lazy" style="display: block; width: 100%; height: auto"></button>
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <p style="margin: 0; font-weight: 700; font-size: 18px; color: #F2A36B">Sa, 14.11.2026</p>
+          <p style="margin: 0; font-size: 17px">Don Quijote Alive #8 – ab 21 Uhr</p>
+          <button type="button" onclick="var b=document.getElementById('evlb'),v=document.getElementById('evlbvid');document.getElementById('evlbimg').hidden=true;v.src='video/don-quijote-alive-8.mp4';v.hidden=false;b.hidden=false;b.style.display='flex';v.play();" style="align-self: flex-start; margin-top: 6px; background: #E6C25A; color: #5B3B35; border: 0; padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: 14px; cursor: pointer; font-family: inherit">▶ Video ansehen</button>
         </div>
       </div>
     </div>
-    <div id="ev-past-wrap" hidden style="display: flex; flex-direction: column; gap: 24px; margin-top: 24px; padding-top: 40px; border-top: 1px solid rgba(246,236,203,0.2)">
+    <div id="ev-past-wrap" hidden style="scroll-margin-top: 80px; display: flex; flex-direction: column; gap: 24px; margin-top: 24px; padding-top: 40px; border-top: 1px solid rgba(246,236,203,0.2)">
       <h3 style="margin: 0; font-family: Lobster, cursive; font-weight: 400; font-size: clamp(28px, 4.5vw, 36px); color: #F2A36B">Vergangene Veranstaltungen</h3>
       <p style="margin: -8px 0 0; font-size: 17px; line-height: 1.6; color: #EADFC2">Ein Blick zurück auf unsere bisherigen Partys.</p>
       <div id="ev-past" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, calc(50% - 8px)), 1fr)); gap: 24px 16px; align-items: start"></div>
     </div>
   </div>
-  <div id="evlb" hidden onclick="if(event.target===this){this.hidden=true;this.style.display='none';}" style="position: fixed; inset: 0; z-index: 50; background: rgba(30,20,18,0.92); flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 16px">
+  <div id="evlb" hidden onclick="if(event.target===this){var v=document.getElementById('evlbvid');v.pause();v.removeAttribute('src');v.load();v.hidden=true;document.getElementById('evlbimg').hidden=false;this.hidden=true;this.style.display='none';}" style="position: fixed; inset: 0; z-index: 50; background: rgba(30,20,18,0.92); flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 16px">
     <img id="evlbimg" src="" alt="Plakat" style="max-width: 100%; max-height: 82vh; object-fit: contain; border-radius: 8px">
-    <button type="button" onclick="var b=document.getElementById('evlb');b.hidden=true;b.style.display='none';" style="background: #E6C25A; color: #5B3B35; border: 0; padding: 12px 28px; border-radius: 999px; font-weight: 600; font-size: 16px; cursor: pointer">Schließen</button>
+    <video id="evlbvid" controls playsinline preload="none" hidden style="max-width: 100%; max-height: 82vh; border-radius: 8px; background: #000"></video>
+    <button type="button" onclick="var v=document.getElementById('evlbvid');v.pause();v.removeAttribute('src');v.load();v.hidden=true;document.getElementById('evlbimg').hidden=false;var b=document.getElementById('evlb');b.hidden=true;b.style.display='none';" style="background: #E6C25A; color: #5B3B35; border: 0; padding: 12px 28px; border-radius: 999px; font-weight: 600; font-size: 16px; cursor: pointer">Schließen</button>
   </div>
 </section>
 </div>
