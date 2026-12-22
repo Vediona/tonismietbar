@@ -41,6 +41,9 @@ footer .lg{width:220px}
 @keyframes dreh{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.lg i{animation:none;background:var(--f)}}
 
+@media (min-width:1100px) and (max-width:1199px){.bar{gap:14px!important}nav.dk .mi{padding-inline:8px!important}}
+@media (min-width:1320px){.bar{position:relative}.barl{position:absolute;left:-28px;top:50%;transform:translateY(-50%)}}
+
 /* ===== Computer-Ansicht: gilt nur ab 1100px Breite, Handy bleibt unverändert ===== */
 .dk{display:none}
 @media (min-width:1100px){
@@ -50,7 +53,9 @@ footer .lg{width:220px}
 .wrap>footer{margin-top:auto}
 .wrap>[data-page]{flex:none}
 .bar{display:flex!important;justify-content:space-between;gap:24px!important;padding:12px 24px!important}
-.barl{display:none!important}
+.barl:has(#backbtn[hidden]),.barl #menubtn{display:none!important}
+.barl #backbtn{width:40px!important;height:40px!important;margin:0!important}
+.barl #backbtn:hover{background:#E6C25A!important}
 .bar>a:first-of-type{font-size:26px!important}
 nav.dk{display:flex;gap:4px}
 nav.dk .mi{padding:9px 12px;border-radius:999px;font-size:16px;white-space:nowrap}
