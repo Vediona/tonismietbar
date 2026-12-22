@@ -27,6 +27,14 @@ input,select,textarea{font:inherit}
 .pk{padding:12px 18px;border-radius:999px;font-weight:600;font-size:15px;cursor:pointer;border:2px solid #5B3B35;background:#FFFFFF;color:#5B3B35}
 .pk.on{background:#5B3B35;color:#FFFFFF}
 
+/* Logo: Kreise drehen sich langsam (eine Runde = 14 Sekunden) */
+.lg{position:relative;width:68%;max-width:440px}
+.lg img{display:block;width:100%;height:auto}
+.lg svg{position:absolute;inset:0;width:100%;height:100%}
+.dreh{transform-origin:0 0;animation:dreh 14s linear infinite}
+@keyframes dreh{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.dreh{animation:none}}
+
 /* ===== Computer-Ansicht: gilt nur ab 1100px Breite, Handy bleibt unverändert ===== */
 .dk{display:none}
 @media (min-width:1100px){
@@ -42,7 +50,7 @@ nav.dk{display:flex;gap:4px}
 nav.dk .mi{padding:9px 12px;border-radius:999px;font-size:16px;white-space:nowrap}
 .bar>a:last-of-type{font-size:16px!important;padding:11px 20px!important}
 #top{padding:24px 20px 22px!important}
-#top img{width:360px!important}
+#top .lg{width:360px}
 .hero{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);padding-block:56px!important}
 .hero a{font-size:16px!important}
 .shots{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -124,7 +132,9 @@ nav.dk .mi{padding:9px 12px;border-radius:999px;font-size:16px;white-space:nowra
     <circle cx="308" cy="1130" r="366" fill="#D98C45"></circle>
     <circle cx="168" cy="1218" r="203" fill="#B9733F"></circle>
   </svg>
-  <img src="img/logo.png" alt="Toni's Mietbar 68" style="position: relative; display: block; width: 68%; max-width: 440px; height: auto">
+  <div class="lg"><img src="img/logo.png" alt="Toni's Mietbar 68" width="900" height="384">
+    <svg aria-hidden="true" viewBox="0 0 900 384"><g transform="translate(730.7 130.1)"><circle r="108.2" fill="#EBC13B"/><g class="dreh"><circle cx="-22.1" cy="21.5" r="77.1" fill="#CA7644"/><circle cx="-41.7" cy="37.3" r="52" fill="#A05B46"/><circle cx="-61.6" cy="49.6" r="28.9" fill="#584644"/></g></g></svg>
+  </div>
   <p style="position: relative; margin: 0; background: #5B3B35; color: #F6ECCB; font-size: clamp(14px, 3.6vw, 17px); font-weight: 600; letter-spacing: 0.06em; padding: 6px 16px; border-radius: 999px">Veranstaltungen &amp; Lieferservice</p>
 </header>
 
